@@ -1,0 +1,87 @@
+{
+  "name": "mera-saathi-triage-rules",
+  "version": "0.1.0",
+  "review_status": "PENDING_CLINICIAN_REVIEW",
+  "disclaimer": "Prototype only. Not a medical device. Every clinical threshold below must be confirmed by a doctor or trained health worker before real-world use.",
+
+  "confidence_threshold": 0.7,
+  "max_questions_asked": 5,
+  "followup_hours": 4,
+
+  "required_fields": ["danger_sign", "blood", "vomiting_everything", "age_months", "days"],
+  "optional_fields": ["fever", "no_urine_6h", "sunken_eyes"],
+  "question_order": ["danger_sign", "blood", "vomiting_everything", "age_months", "days"],
+
+  "field_notes": {
+    "danger_sign": "true if the child cannot drink / refuses to drink, OR is very sleepy, limp or hard to wake",
+    "blood": "true if there is blood in the stool",
+    "vomiting_everything": "true if the child vomits everything it drinks or eats",
+    "age_months": "number; the app converts 'ek saal' to 12",
+    "days": "number of days of diarrhoea so far",
+    "fever": "optional; captured only if she mentions it",
+    "no_urine_6h": "optional; captured only if she mentions it",
+    "sunken_eyes": "optional; captured only if she mentions it"
+  },
+
+  "red": [
+    { "id": "R1_age_under_2_months", "when": { "field": "age_months", "op": "<", "value": 2 } },
+    { "id": "R2_danger_sign", "when": { "field": "danger_sign", "op": "==", "value": true } },
+    { "id": "R3_blood_in_stool", "when": { "field": "blood", "op": "==", "value": true } },
+    { "id": "R4_vomiting_everything", "when": { "field": "vomiting_everything", "op": "==", "value": true } },
+    { "id": "R5_no_urine_6h", "when": { "field": "no_urine_6h", "op": "==", "value": true } },
+    { "id": "R6_sunken_eyes", "when": { "field": "sunken_eyes", "op": "==", "value": true } },
+    { "id": "R7_diarrhoea_14_days_or_more", "when": { "field": "days", "op": ">=", "value": 14 } }
+  ],
+
+  "yellow": [
+    { "id": "Y1_fever", "when": { "field": "fever", "op": "==", "value": true } },
+    { "id": "Y2_three_or_more_days", "when": { "field": "days", "op": ">=", "value": 3 } }
+  ],
+
+  "zinc": [
+    { "min_months": 2, "max_months": 6, "mg": 10, "tablet": "half", "days": 14, "script_key": "zinc_dose_half" },
+    { "min_months": 6, "max_months": 60, "mg": 20, "tablet": "one", "days": 14, "script_key": "zinc_dose_full" }
+  ],
+
+  "ors": {
+    "water_litres_per_packet": 1,
+    "steps": ["wash_hands", "measure_water", "add_packet", "stir", "sip_often"],
+    "volume_per_stool_ml": null,
+    "volume_note": "Deliberately null. Per-stool ORS volumes are not in this prototype until a clinician supplies them. The app says 'small, frequent sips' only."
+  },
+
+  "emergency_keywords": [
+    "madad", "emergency", "108", "help", "bachao",
+    "मदद", "इमरजेंसी", "बचाओ", "१०८",
+    "મદદ", "ઇમરજન્સી", "બચાવો", "૧૦૮"
+  ],
+
+  "sources": [
+    {
+      "used_for": "Zinc dose by age (2-6 months: 10 mg / half tablet; 6 months-5 years: 20 mg / one tablet; 14 days)",
+      "title": "Guidance Document on STOP Diarrhoea Campaign 2025, MoHFW / NHM",
+      "url": "https://nhm.gov.in/New_Updates_2018/NHM_Components/RMNCHA/CH/Schemes/IDCF/IDCF-2025/Guidance_Document_on-STOP_Diarrhoea_Campaign_2025.pdf"
+    },
+    {
+      "used_for": "Zinc half tablet dissolved in breast milk; 14-day regimen; diarrhoea of 14 days or more is referred",
+      "title": "Intensified Diarrhoea Control Fortnight Tool Kit, MoHFW / NHM",
+      "url": "https://nhm.gov.in/images/pdf/IDCF/Important_Document/IDCF_Tool_Kit.pdf"
+    },
+    {
+      "used_for": "Cross-check of zinc doses (10 mg under 6 months, 20 mg older, 10-14 days)",
+      "title": "WHO diarrhoea treatment guidelines",
+      "url": "https://cdn.who.int/media/docs/default-source/2021-dha-docs/pnadk428.pdf"
+    }
+  ],
+
+  "needs_clinician_confirmation": [
+    "R1: any child under 2 months is sent to a facility. The zinc guidance starts at 2 months; the under-2-month referral itself is my default, not quoted from a source.",
+    "R2, R3, R4, R5, R6: these danger signs are standard IMNCI-style referral triggers, but the exact wording and the 6-hour urine window are my defaults.",
+    "Y2: 'three or more days' as the yellow threshold is my default.",
+    "Y1: whether fever alone should be yellow or should change the advice.",
+    "Fever, urine and sunken eyes are optional here to keep to five questions. A clinician should decide whether any must be asked every time.",
+    "ORS preparation wording (boiled and cooled water if possible; pause 10 minutes after vomiting, then restart slowly) follows common WHO-style counselling but has not been checked against the Indian guideline text.",
+    "Per-stool ORS volumes are intentionally absent (see ors.volume_note).",
+    "Red advice 'sip ORS on the way if the child can drink' needs sign-off."
+  ]
+}

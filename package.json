@@ -1,0 +1,18 @@
+{
+  "name": "mera-saathi",
+  "version": "0.1.0",
+  "description": "Voice-first guide for mothers when a child has diarrhoea. Hindi, Gujarati, English. No API keys needed.",
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "node build-engine.js",
+    "test": "node --test",
+    "test:ui": "node tools/ui-check.js",
+    "test:browser": "node tools/browser-check.js",
+    "voicepack": "node tools/make-gu-audio.mjs"
+  }
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a6a72">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Mera Sathi: a voice-first guide for mothers when a child has diarrhoea. Hindi, Gujarati and English.">
+<title>Mera Sathi · मेरा साथी</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg" id="favicon">
+<link rel="alternate icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skipLink">Skip to content</a>
+<noscript>
+  <div style="padding:24px;font:20px/1.5 system-ui;max-width:560px;margin:0 auto">
+    <h1 style="font-size:26px">मेरा साथी · મારો સાથી · Mera Sathi</h1>
+    <p>इस ऐप के लिए JavaScript चाहिए। / આ એપ માટે JavaScript જોઈએ. / This app needs JavaScript.</p>
+    <p><a href="tel:108" style="display:inline-block;padding:16px 22px;background:#c62828;color:#fff;border-radius:14px;font-weight:700;text-decoration:none">108</a>
+    &nbsp;बच्चे की हालत खराब हो तो अभी फ़ोन कीजिए · હાલત ખરાબ હોય તો હમણાં ફોન કરો · Call now if the child is very unwell</p>
+  </div>
+</noscript>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/" data-route="talk" id="brand">
+      <span class="logo" id="logoSlot" aria-hidden="true"></span>
+      <span><b id="brandName">मेरा साथी</b><small id="brandSub">Mera Sathi</small></span>
+    </a>
+    <div class="tools">
+      <button type="button" class="langbtn" id="langBtn" aria-haspopup="dialog"><span id="langBtnText">हिन्दी</span><span class="autotag" id="langAutoTag"></span><span data-icon="chevron" data-size="18"></span></button>
+      <button type="button" class="iconbtn" id="soundBtn" aria-pressed="false"><span data-icon="volume"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ================= TALK ================= -->
+  <section class="view" id="viewTalk">
+    <div id="welcome">
+      <div class="hero">
+        <h1 data-i18n="heroTitle"></h1>
+        <p data-i18n="heroSub"></p>
+      </div>
+    </div>
+
+    <div id="converse" hidden>
+      <div class="progress" id="progress">
+        <div class="progress-top"><span id="progressLabel"></span></div>
+        <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div id="trackFill"></div></div>
+      </div>
+      <div class="qcard">
+        <div class="qhead"><span data-i18n="sayLabel"></span>
+          <div class="row" style="gap:4px">
+            <button type="button" class="btn ghost small" id="repeatBtn"><span data-icon="volume" data-size="22"></span><span data-i18n="repeat"></span></button>
+            <button type="button" class="btn ghost small" id="restartBtn"><span data-icon="refresh" data-size="22"></span><span data-i18n="restart"></span></button>
+          </div></div>
+        <div id="qtext"></div>
+        <div class="answers" id="answers"></div>
+      </div>
+      <div class="understood" id="understood" hidden></div>
+    </div>
+
+    <div class="orbwrap" id="orbwrap">
+      <button type="button" class="orb" id="orb" data-state="idle"><span id="orbIcon"></span></button>
+      <div class="bars" id="bars" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="orb-label" id="orbLabel" role="status" aria-live="polite"></div>
+      <div class="orb-hint" id="orbHint"></div>
+      <div class="live" id="live" aria-live="polite"></div>
+    </div>
+
+    <div id="errorBox" hidden></div>
+
+    <div class="typeline"><button type="button" class="btn ghost small" id="typeToggle" aria-expanded="false" aria-controls="typeForm"><span data-icon="keyboard" data-size="22"></span><span data-i18n="typeInstead"></span></button></div>
+    <form class="typeform" id="typeForm" hidden autocomplete="off">
+      <input id="typeInput" type="text" enterkeyhint="send" data-i18n-ph="typePlaceholder" data-i18n-aria="typeInstead">
+      <button type="submit" class="btn primary small"><span data-icon="send" data-size="22"></span><span data-i18n="send"></span></button>
+    </form>
+
+    <div id="welcomeExtra">
+      <div class="how">
+        <div><b>1</b><span data-i18n="how1"></span></div>
+        <div><b>2</b><span data-i18n="how2"></span></div>
+        <div><b>3</b><span data-i18n="how3"></span></div>
+      </div>
+      <details class="demo" id="demoBox">
+        <summary data-i18n="exTitle"></summary>
+        <p data-i18n="exText"></p>
+        <div class="chips" id="samples"></div>
+      </details>
+      <p class="kbhint" data-i18n="kpHint"></p>
+    </div>
+
+    <div id="result" hidden></div>
+  </section>
+
+  <!-- ================= MY CASES ================= -->
+  <section class="view" id="viewCases" hidden>
+    <h1 data-i18n="casesTitle"></h1>
+    <p class="sub" data-i18n="casesSub"></p>
+    <div class="toolrow" id="casesTools">
+      <button type="button" class="btn small" id="casesListen"><span data-icon="volume" data-size="24"></span><span data-i18n="listen"></span></button>
+      <button type="button" class="btn small primary" id="casesAsk"><span data-icon="mic" data-size="24"></span><span data-i18n="askVoice"></span></button>
+    </div>
+    <div class="status" id="casesStatus" role="status" aria-live="polite"></div>
+    <div class="segs" id="filters" role="group"></div>
+    <ul class="caselist" id="caseList"></ul>
+    <div class="empty" id="casesEmpty" hidden></div>
+  </section>
+
+  <!-- ================= HELP ================= -->
+  <section class="view" id="viewHelp" hidden>
+    <h1 data-i18n="helpTitle"></h1>
+    <p class="sub" data-i18n="helpSub"></p>
+    <div class="askbox">
+      <button type="button" class="askmic" id="helpMic" data-state="idle"><span data-icon="mic" data-size="34"></span><span id="helpMicLabel"></span></button>
+      <form class="askform" id="helpForm" autocomplete="off">
+        <input id="helpInput" type="text" enterkeyhint="send" data-i18n-ph="helpPlaceholder" data-i18n-aria="helpPlaceholder">
+        <button type="submit" class="btn primary small"><span data-icon="send" data-size="22"></span><span data-i18n="send"></span></button>
+      </form>
+      <div class="heard" id="helpHeard" aria-live="polite"></div>
+    </div>
+    <div id="helpError" hidden></div>
+    <div id="helpAnswer" hidden></div>
+    <h2 class="h2s" data-i18n="helpCommon"></h2>
+    <div class="faqlist" id="faqList"></div>
+    <div id="diagBox"></div>
+    <details class="more" id="aboutBox"><summary><span data-i18n="helpAbout"></span><span data-icon="chevron" data-size="22"></span></summary><div id="aboutBody"></div></details>
+    <details class="more" id="testBox"><summary><span data-i18n="helpTesting"></span><span data-icon="chevron" data-size="22"></span></summary><div id="testBody"></div></details>
+  </section>
+</main>
+
+<nav class="bottom" data-i18n-aria="navLabel" id="bottomNav">
+  <div class="bottom-in">
+    <a class="nav" id="navTalk" href="#/" data-route="talk"><span data-icon="mic" data-size="28"></span><span data-i18n="navTalk"></span></a>
+    <a class="nav" id="navCases" href="#/cases" data-route="cases"><span data-icon="list" data-size="28"></span><span data-i18n="navCases"></span><span class="badge" id="casesBadge" hidden>0</span></a>
+    <a class="nav" id="navHelp" href="#/help" data-route="help"><span data-icon="help" data-size="28"></span><span data-i18n="navHelp"></span></a>
+  </div>
+</nav>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div id="sheetRoot"></div>
+<div class="gate" id="langGate" hidden></div>
+<div class="fatal" id="fatal" hidden>
+  <h1>The app files did not load · ऐप की फ़ाइलें नहीं खुलीं</h1>
+  <button type="button" class="btn primary" onclick="location.reload()">Reload · दोबारा खोलें</button>
+</div>
+
+<script src="engine.js"></script>
+<script src="voice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
